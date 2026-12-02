@@ -1,0 +1,20 @@
+.env
+/data/
+/spike-out/
+
+# Gradle / Kotlin
+.gradle/
+build/
+*.iml
+.idea/
+.kotlin/
+
+# Xcode
+ios/*.xcodeproj/
+ios/Config/Secrets.xcconfig
+DerivedData/
+xcuserdata/
+.DS_Store
+ios/Config/Info.plist
+ios/YTKit/.build/
+.swiftpm/

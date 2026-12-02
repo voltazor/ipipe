@@ -1,0 +1,25 @@
+name: youtube
+
+services:
+  server:
+    build: ./server
+    restart: unless-stopped
+    init: true
+    depends_on: [pot-provider]
+    environment:
+      API_TOKEN: ${API_TOKEN:-}
+      CACHE_MAX_BYTES: ${CACHE_MAX_BYTES:-}
+      MAX_HEIGHT: ${MAX_HEIGHT:-}
+      MAX_CONCURRENT_JOBS: ${MAX_CONCURRENT_JOBS:-}
+      POT_URL: http://pot-provider:4416
+    volumes:
+      - ${CACHE_DIR:-./data/cache}:/data/cache
+    ports:
+      # Loopback by default: `tailscale serve` on the host puts HTTPS in front of it.
+      # BIND_ADDR=0.0.0.0 exposes plain HTTP to the local network instead (see README, "LAN mode").
+      - "${BIND_ADDR:-127.0.0.1}:${PORT:-8080}:8080"
+
+  pot-provider:
+    image: brainicism/bgutil-ytdlp-pot-provider:${BGUTIL_TAG:-2.0.2}
+    restart: unless-stopped
+    init: true

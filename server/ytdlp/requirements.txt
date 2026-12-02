@@ -1,0 +1,4 @@
+# Pinned yt-dlp toolchain. Bump with `make upgrade-ytdlp`, not by hand.
+# The bgutil plugin version must match BGUTIL_TAG in .env (provider container).
+yt-dlp[default]==2026.10.26
+bgutil-ytdlp-pot-provider==2.0.2
